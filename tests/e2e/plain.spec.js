@@ -17,6 +17,22 @@ test.describe("plain version", () => {
     expect(errors).toEqual([]);
   });
 
+  test("lists the other client products, grouped, without naming them", async ({ page }) => {
+    await page.goto("/plain");
+    for (const name of ["Client products", "Freelance and open source"]) {
+      await expect(page.getByRole("heading", { level: 3, name })).toBeVisible();
+    }
+    for (const name of ["Ductwork takeoff and quoting", "Vendor risk and compliance", "Training credential platform", "Relocation guide"]) {
+      await expect(page.getByRole("heading", { level: 4, name })).toBeVisible();
+    }
+    // Client products carry no names or links; freelance work does.
+    await expect(page.locator(".more-group").first().getByRole("link")).toHaveCount(0);
+    await expect(page.locator(".project").getByRole("link")).toHaveCount(0);
+    await expect(page.getByRole("link", { name: "verdeymm.com" })).toHaveAttribute("href", "https://verdeymm.com");
+    await expect(page.getByText("Sep 2025 – Nov 2026")).toBeVisible();
+    await expect(page.getByText(/sole developer/i)).toHaveCount(0);
+  });
+
   test("does not load the 3D scene", async ({ page }) => {
     await page.goto("/plain");
     await expect(page.locator(".t-root")).toHaveCount(0);

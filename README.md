@@ -30,7 +30,7 @@ The old multi-page URLs (`/about`, `/projects`, `/stack`, `/contact`) permanentl
   - `ContactForm` posts to the API route and shows sending, sent and error states.
 - **Plain CSS.** The plain version's styles are in `app/globals.css` and the tour's in `app/tour.css`, built on CSS custom properties for colour, type, spacing and easing. Dark mode redefines those tokens under `prefers-color-scheme: dark`. There is no CSS framework.
 - **Fonts.** Schibsted Grotesk and JetBrains Mono are loaded with `next/font/google` and exposed as CSS variables.
-- **Mock-ups instead of screenshots.** Most of the work shown is client work, so the product pictures are small mock-ups written in markup with invented sample data. No client names, designs or data appear on the site.
+- **Mock-ups instead of screenshots.** Most of the work shown is client work, so the product pictures are small mock-ups written in markup with invented sample data. No product names, client names, links, designs or data from client work appear on the site.
 - **Contact form route.** `app/api/send-mail/route.js` accepts a JSON POST and:
   - trims and length-limits each field and checks the email format;
   - escapes HTML in the message before building the email body;
@@ -119,7 +119,7 @@ The tests are in two groups. `parallel` runs most of them side by side. `isolate
 
 ## Editing content
 
-All copy lives in `lib/content.js`: profile links, featured projects, smaller projects, experience, the tools list and the extra text of the tour (`tour`). To show a "Download CV" button in both versions, put a PDF in `public/` and set its path in `profile.cv`, for example `"/firat-kil-cv.pdf"`. Change text there without touching layout code. Each featured project names its mock-up with a `mock` key, which `components/mocks.jsx` maps to a component.
+All copy lives in `lib/content.js`: profile links, featured projects, the other projects (grouped by their `group` field), experience, the tools list and the extra text of the tour (`tour`). To show a "Download CV" button in both versions, put a PDF in `public/` and set its path in `profile.cv`, for example `"/firat-kil-cv.pdf"`. Change text there without touching layout code. Each featured project names its mock-up with a `mock` key, which `components/mocks.jsx` maps to a component.
 
 ## Deployment
 

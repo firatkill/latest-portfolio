@@ -69,7 +69,7 @@ test.describe("on a phone", () => {
     await openTour(page, "#summary");
     const card = page.getByRole("complementary").filter({ hasText: "For recruiters" });
     await card.scrollIntoViewIfNeeded();
-    await expect(card.getByText("Full-stack developer", { exact: true })).toBeInViewport();
+    await expect(card.getByText("Full-stack and AI engineer", { exact: true })).toBeInViewport();
   });
 
   test("the plain version fits the screen and keeps the switch in reach", async ({ page }) => {

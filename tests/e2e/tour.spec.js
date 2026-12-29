@@ -7,7 +7,7 @@ const STOP_TITLES = [
   "Recruiting platform",
   "Auction marketplace",
   "Support knowledge base",
-  "That was four products. Want to talk?",
+  "Those were four of 10+ products. Want to talk?",
 ];
 
 test.describe("3D tour", () => {
@@ -151,7 +151,7 @@ test.describe("3D tour", () => {
     await openTour(page, "#summary");
     const card = page.getByRole("complementary").filter({ hasText: "For recruiters" });
     await expect(card).toBeVisible();
-    for (const text of ["Full-stack developer", "Ankara", "Vizio AI, an AI product studio, 2025 to 2026", "Four client products as lead or sole developer"]) {
+    for (const text of ["Full-stack and AI engineer", "6 years of hands-on work", "Vizio AI, an AI product studio, Sep 2025 to Nov 2026"]) {
       await expect(card.getByText(text, { exact: true })).toBeVisible();
     }
     await expect(page.getByRole("link", { name: "Email me" })).toHaveAttribute("href", /^mailto:/);
@@ -183,6 +183,14 @@ test.describe("3D tour", () => {
       );
       expect(unnamed).toBe(0);
     }
+  });
+
+  test("in a short window the recruiter card stays above the row of stops", async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 640 });
+    await openTour(page, "#summary");
+    const card = await page.getByRole("complementary").filter({ hasText: "For recruiters" }).boundingBox();
+    const rail = await page.locator(".t-rail").boundingBox();
+    expect(card.y + card.height).toBeLessThanOrEqual(rail.y);
   });
 
   test("a short, wide window still shows the way forward without scrolling", async ({ page }) => {

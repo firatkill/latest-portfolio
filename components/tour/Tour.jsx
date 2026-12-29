@@ -210,7 +210,17 @@ export default function Tour({ profile, start, stations, summary }) {
                   <li key={skill}>{skill}</li>
                 ))}
               </ul>
-              <p className="t-stack">{s.stack.split(", ").join(" · ")}</p>
+              <p className="t-stack">
+                {s.stack.split(", ").join(" · ")}
+                {s.link && (
+                  <>
+                    {" · "}
+                    <a href={s.link.href} target="_blank" rel="noreferrer">
+                      {s.link.label}
+                    </a>
+                  </>
+                )}
+              </p>
               <div className="t-actions">
                 <button type="button" className="t-btn t-btn--accent" onClick={() => go(index + 1)}>
                   {s.next}
@@ -253,7 +263,7 @@ export default function Tour({ profile, start, stations, summary }) {
             </a>
           </div>
           <p className="t-more">
-            Full experience, skills and six more projects are in the <ViewLink view="plain">plain version</ViewLink>.
+            The other products, my full experience and skills are in the <ViewLink view="plain">plain version</ViewLink>.
           </p>
           <aside className="t-aside t-aside--summary">
             <div className="t-card">
