@@ -1,0 +1,888 @@
+/* The 3D tour on the home page. Everything here is scoped to .t-root, which
+   fills the window; the plain version keeps using globals.css on its own. */
+
+.t-root {
+  --t-bg: #0d1022;
+  --t-panel: rgba(22, 26, 56, 0.94);
+  --t-line: #2e3566;
+  --t-line-strong: #444c96;
+  --t-text: #f5f5f0;
+  --t-text-2: #c3c7e0;
+  --t-text-3: #9aa0c8;
+  --t-acc: #ffd23f;
+  --t-acc-text: #ffd23f;
+
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  color: var(--t-text);
+  background: radial-gradient(70vw 70vh at 62% 50%, #1b2152 0%, var(--t-bg) 72%), var(--t-bg);
+  font-family: var(--sans);
+  color-scheme: dark;
+}
+
+.t-root[data-accent="blue"] {
+  --t-acc: #5b7cff;
+  --t-acc-text: #93a8ff;
+}
+.t-root[data-accent="green"] {
+  --t-acc: #3ddc97;
+  --t-acc-text: #3ddc97;
+}
+.t-root[data-accent="orange"] {
+  --t-acc: #ff8a3d;
+  --t-acc-text: #ff9a57;
+}
+.t-root[data-accent="pink"] {
+  --t-acc: #ff5d8f;
+  --t-acc-text: #ff7aa3;
+}
+
+.t-root :focus-visible {
+  outline: 2px solid var(--t-text);
+  outline-offset: 3px;
+}
+
+.t-root [hidden] {
+  display: none !important;
+}
+
+.t-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- scene ---------- */
+.t-canvas,
+.t-labels {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.t-canvas {
+  display: block;
+  opacity: 0;
+  transition: opacity 600ms var(--ease-out);
+}
+
+.t-root[data-scene="ready"] .t-canvas {
+  opacity: 1;
+}
+
+.t-labels {
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* Darkens the side the text sits on, so a neighbouring island never ends up
+   behind a sentence. */
+.t-scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(0deg, rgba(13, 16, 34, 0.96) 0, rgba(13, 16, 34, 0.9) 70px, rgba(13, 16, 34, 0) 150px),
+    linear-gradient(90deg, rgba(13, 16, 34, 0.96) 0, rgba(13, 16, 34, 0.9) min(470px, 36vw), rgba(13, 16, 34, 0) min(720px, 54vw));
+}
+
+.t-label {
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-family: var(--mono);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--t-text);
+  text-shadow:
+    0 0 4px var(--t-bg),
+    0 0 4px var(--t-bg),
+    0 0 8px var(--t-bg);
+  opacity: 0;
+  transition: opacity 300ms ease;
+}
+
+.t-label[data-shown="true"] {
+  opacity: 1;
+}
+
+/* An island's name hangs under its front corner; a tag sits beside its object. */
+.t-label--island {
+  margin: 14px 0 0;
+  translate: -50% 0;
+}
+
+.t-label--tag {
+  margin: -8px 0 0 10px;
+  font-size: 15px;
+}
+
+.t-label[data-accent="blue"] {
+  color: #93a8ff;
+}
+.t-label[data-accent="green"] {
+  color: #3ddc97;
+}
+.t-label[data-accent="orange"] {
+  color: #ff9a57;
+}
+.t-label[data-accent="pink"] {
+  color: #ff7aa3;
+}
+.t-label--tag[data-accent="yellow"] {
+  color: #ffd23f;
+}
+
+/* ---------- header ---------- */
+.t-top {
+  position: absolute;
+  inset: 0 0 auto 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  height: 76px;
+  padding: 0 40px;
+}
+
+.t-name {
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.t-top-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+/* ---------- buttons ---------- */
+.t-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 22px;
+  border: 1px solid var(--t-line-strong);
+  border-radius: 6px;
+  background: rgba(22, 26, 56, 0.9);
+  color: var(--t-text);
+  font: 600 17px/1.2 var(--sans);
+  cursor: pointer;
+  transition:
+    transform 160ms var(--ease-out),
+    border-color 160ms ease;
+}
+
+.t-btn--accent,
+.t-btn--cv {
+  border-color: transparent;
+  background: var(--t-acc);
+  color: var(--t-bg);
+}
+
+.t-btn--cv {
+  min-height: 44px;
+  padding: 0 18px;
+  background: #ffd23f;
+  font-size: 15px;
+}
+
+.t-btn:active {
+  transform: scale(0.97);
+}
+
+@media (hover: hover) {
+  .t-btn:hover {
+    border-color: var(--t-text-3);
+  }
+  .t-btn--accent:hover,
+  .t-btn--cv:hover {
+    border-color: transparent;
+    filter: brightness(1.08);
+  }
+}
+
+/* ---------- text panel ---------- */
+.t-panel {
+  position: absolute;
+  z-index: 2;
+  left: 40px;
+  top: 112px;
+  width: min(440px, 34vw);
+  max-height: calc(100dvh - 112px - 92px);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--t-line-strong) transparent;
+}
+
+.t-stop {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.t-stop--start {
+  gap: 22px;
+  padding-top: 12px;
+}
+
+/* The start text is wider than the panel that holds the other stops. */
+.t-root[data-stop="0"] .t-panel {
+  width: min(560px, 40vw);
+}
+
+.t-kicker {
+  font-family: var(--mono);
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--t-acc-text);
+}
+
+.t-stop h1,
+.t-title {
+  font-weight: 700;
+  line-height: 1.03;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+  outline: none;
+}
+
+.t-stop h1 {
+  font-size: clamp(34px, 4vw, 58px);
+}
+
+.t-title {
+  font-size: clamp(32px, 3.9vw, 56px);
+}
+
+.t-facts {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 18px;
+  line-height: 1.4;
+  color: var(--t-text-2);
+}
+
+.t-facts li {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.t-facts li::before {
+  content: "";
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  background: #5b7cff;
+}
+.t-facts li:nth-child(2)::before {
+  background: #3ddc97;
+}
+.t-facts li:nth-child(3)::before {
+  background: #ff8a3d;
+}
+
+.t-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.t-hint,
+.t-stack {
+  font-family: var(--mono);
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--t-text-3);
+}
+
+.t-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  font-family: var(--mono);
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--t-text-3);
+}
+
+.t-role {
+  padding: 6px 10px;
+  border-radius: 4px;
+  background: var(--t-acc);
+  color: var(--t-bg);
+  font-weight: 500;
+}
+
+.t-plain {
+  font-size: clamp(18px, 1.5vw, 21px);
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.t-summary,
+.t-more {
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--t-text-2);
+}
+
+.t-summary--large {
+  font-size: 19px;
+}
+
+.t-more a {
+  color: #93a8ff;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.t-skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.t-skills li {
+  padding: 6px 12px;
+  border: 1px solid var(--t-acc);
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--t-acc-text);
+}
+
+/* ---------- side cards ---------- */
+.t-aside {
+  position: fixed;
+  right: 40px;
+  width: 320px;
+}
+
+.t-aside--motion {
+  top: 100px;
+  padding: 12px 14px;
+  border: 1px solid var(--t-line);
+  border-radius: 12px;
+  background: var(--t-panel);
+  box-shadow: 0 18px 40px rgba(4, 6, 20, 0.5);
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--t-text-2);
+}
+
+.t-aside-label {
+  margin-bottom: 4px;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--t-acc-text);
+}
+
+.t-aside--card {
+  bottom: 96px;
+}
+
+.t-aside--summary {
+  top: 100px;
+  width: 400px;
+}
+
+.t-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 18px;
+  border: 1px solid var(--t-line);
+  border-radius: 12px;
+  background: var(--t-panel);
+  box-shadow: 0 18px 40px rgba(4, 6, 20, 0.5);
+}
+
+.t-card-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--t-text-3);
+}
+
+.t-card-head span:first-child {
+  color: var(--t-text);
+  font-weight: 500;
+}
+
+.t-card-head .t-card-name {
+  font-family: var(--sans);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.t-card-title {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.t-card-text {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--t-text-2);
+}
+
+.t-sources {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  counter-reset: source;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.t-sources li {
+  display: flex;
+  gap: 8px;
+  counter-increment: source;
+}
+
+.t-sources li::before {
+  content: counter(source);
+  font-family: var(--mono);
+  color: var(--t-acc-text);
+}
+
+.t-chips {
+  display: flex;
+  gap: 8px;
+  font-family: var(--mono);
+  font-size: 12px;
+}
+
+.t-chips span {
+  padding: 4px 8px;
+  border-radius: 4px;
+  background: #252b5c;
+  color: var(--t-text-2);
+}
+
+.t-chips span[data-on] {
+  background: var(--t-acc);
+  color: var(--t-bg);
+}
+
+.t-candidate {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.t-candidate span:last-child {
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--t-acc-text);
+}
+
+.t-progress-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  color: var(--t-text-2);
+}
+
+.t-progress-label span:last-child {
+  font-family: var(--mono);
+  color: var(--t-text);
+}
+
+.t-progress {
+  height: 6px;
+  border-radius: 3px;
+  background: #252b5c;
+}
+
+.t-progress span {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+  background: var(--t-acc);
+}
+
+.t-log {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--t-text-2);
+}
+
+.t-log li[data-warn] {
+  color: #ff9a57;
+}
+
+.t-bid-figures {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.t-bid-figures dt,
+.t-bid-leader {
+  font-size: 13px;
+  color: var(--t-text-3);
+}
+
+.t-bid-figures dd:not(.t-bid-leader) {
+  font-family: var(--mono);
+  font-size: 30px;
+  font-weight: 500;
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+}
+
+.t-bid-figures .t-bid-clock {
+  color: var(--t-acc);
+}
+
+.t-bid-note {
+  min-height: 42px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--t-text-2);
+}
+
+.t-rows > div {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr);
+  gap: 12px;
+  padding: 10px 0;
+  border-top: 1px solid var(--t-line);
+}
+
+.t-rows dt {
+  padding-top: 3px;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--t-text-3);
+}
+
+.t-rows dd {
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.t-aside--summary .t-card {
+  gap: 4px;
+  padding: 20px 20px 10px;
+}
+
+.t-aside--summary .t-card-head {
+  padding-bottom: 8px;
+}
+
+/* ---------- rail ---------- */
+.t-rail {
+  position: absolute;
+  z-index: 3;
+  left: 40px;
+  right: 40px;
+  bottom: 20px;
+  border-top: 1px solid var(--t-line);
+}
+
+.t-rail ol {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
+.t-rail ol button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 48px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--t-text-3);
+  font: 400 13px/1 var(--mono);
+  text-align: left;
+  cursor: pointer;
+}
+
+.t-rail ol button[data-state="current"] {
+  color: var(--t-text);
+  font-weight: 500;
+}
+
+.t-dot {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  border: 1.5px solid var(--t-text-3);
+  border-radius: 3px;
+  --dot: #ffd23f;
+}
+
+.t-rail button[data-accent="blue"] .t-dot {
+  --dot: #5b7cff;
+}
+.t-rail button[data-accent="green"] .t-dot {
+  --dot: #3ddc97;
+}
+.t-rail button[data-accent="orange"] .t-dot {
+  --dot: #ff8a3d;
+}
+.t-rail button[data-accent="pink"] .t-dot {
+  --dot: #ff5d8f;
+}
+
+.t-rail button:not([data-state="ahead"]) .t-dot {
+  border-color: transparent;
+  background: var(--dot);
+}
+
+.t-rail button[data-state="current"] .t-dot {
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--dot) 25%, transparent);
+}
+
+@media (hover: hover) {
+  .t-rail ol button:hover {
+    color: var(--t-text);
+  }
+}
+
+.t-rail-step {
+  display: none;
+}
+
+.t-noscript {
+  position: absolute;
+  z-index: 4;
+  left: 40px;
+  bottom: 96px;
+  font-size: 15px;
+  color: var(--t-text-2);
+}
+
+.t-noscript a {
+  text-decoration: underline;
+}
+
+/* ---------- the version switch, in tour colours ---------- */
+.t-root .view-switch {
+  border-color: var(--t-line-strong);
+  background: #161a38;
+}
+
+.t-root .view-switch a {
+  color: var(--t-text-2);
+}
+
+.t-root .view-switch a[aria-current] {
+  background: var(--t-text);
+  color: var(--t-bg);
+}
+
+/* ---------- narrow screens: scene on top, text underneath ---------- */
+@media (max-width: 999px) {
+  .t-root {
+    background: radial-gradient(120vw 50vh at 50% 26%, #1b2152 0%, var(--t-bg) 72%), var(--t-bg);
+  }
+
+  .t-top {
+    height: 64px;
+    padding: 0 16px;
+  }
+
+  .t-scrim {
+    background: linear-gradient(rgba(13, 16, 34, 0.9) 0, rgba(13, 16, 34, 0) 80px);
+  }
+
+  .t-top-actions {
+    gap: 8px;
+  }
+
+  .t-btn--cv {
+    padding: 0 12px;
+    font-size: 14px;
+  }
+
+  .t-panel,
+  .t-root[data-stop="0"] .t-panel {
+    left: 0;
+    right: 0;
+    top: 40dvh;
+    bottom: 64px;
+    width: auto;
+    max-height: none;
+    padding: 20px 20px 24px;
+    /* Fade the scene out behind the first lines of text. */
+    background: linear-gradient(rgba(13, 16, 34, 0) 0, var(--t-bg) 28px);
+  }
+
+  .t-stop--start {
+    gap: 16px;
+    padding-top: 0;
+  }
+
+  /* On a phone the way in comes before the supporting facts. */
+  .t-stop--start .t-facts {
+    order: 1;
+  }
+
+  .t-stop h1 {
+    font-size: clamp(30px, 8.4vw, 44px);
+  }
+
+  .t-title {
+    font-size: clamp(30px, 8.4vw, 44px);
+  }
+
+  .t-facts {
+    font-size: 16px;
+  }
+
+  .t-hint {
+    display: none;
+  }
+
+  .t-actions .t-btn {
+    flex: 1 1 auto;
+  }
+
+  .t-stop--start .t-actions .t-btn {
+    flex-basis: 100%;
+  }
+
+  /* Cards join the flow of the text. */
+  .t-aside {
+    position: static;
+    width: auto;
+  }
+
+  .t-aside--motion {
+    box-shadow: none;
+  }
+
+  .t-rail {
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+    padding: 0 8px;
+    background: var(--t-bg);
+  }
+
+  .t-rail ol {
+    display: flex;
+    gap: 2px;
+  }
+
+  .t-rail ol button {
+    justify-content: center;
+    width: auto;
+    min-width: 30px;
+    min-height: 44px;
+  }
+
+  .t-rail-text {
+    display: none;
+  }
+
+  .t-rail ol button[data-state="current"] .t-rail-text {
+    display: inline;
+    padding-right: 6px;
+    white-space: nowrap;
+  }
+
+  .t-rail-step {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    width: 48px;
+    height: 48px;
+    border: 1px solid var(--t-line-strong);
+    border-radius: 6px;
+    background: #161a38;
+    color: var(--t-text);
+    font: 500 24px/1 var(--sans);
+    cursor: pointer;
+  }
+
+  .t-rail-step:disabled {
+    opacity: 0.35;
+    cursor: default;
+  }
+
+  .t-label {
+    font-size: 12px;
+  }
+
+  /* The map is too small on a phone for six names. */
+  .t-label--island {
+    display: none;
+  }
+
+  .t-noscript {
+    left: 20px;
+    bottom: 76px;
+  }
+}
+
+/* A short, wide window: tighten the text so nothing needs to scroll. */
+@media (min-width: 1000px) and (max-height: 760px) {
+  .t-panel {
+    top: 92px;
+    max-height: calc(100dvh - 92px - 84px);
+  }
+
+  .t-stop {
+    gap: 12px;
+  }
+
+  .t-title,
+  .t-stop h1 {
+    font-size: clamp(30px, 3.2vw, 44px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .t-canvas,
+  .t-label,
+  .t-btn {
+    transition: none;
+  }
+}

@@ -1207,3 +1207,83 @@ img {
 .project--wide .frame-body {
   min-height: 0;
 }
+
+/* ---------- the version switch (both versions of the site) ---------- */
+.view-switch {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--rule-strong);
+  border-radius: 999px;
+  background: var(--white);
+}
+
+.view-switch a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+.view-switch a[aria-current] {
+  background: var(--ink);
+  color: var(--ground);
+}
+
+@media (max-width: 420px) {
+  .view-switch a {
+    padding: 0 12px;
+    font-size: 14px;
+  }
+
+  .view-switch-more {
+    display: none;
+  }
+}
+
+
+/* ---------- Plain version: the way back to the tour ---------- */
+.nav-switch {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.tour-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+  padding: 6px 8px 6px 16px;
+  border-radius: 8px;
+  background: #0d1022;
+  color: #c3c7e0;
+  font-size: 15px;
+}
+
+.tour-banner a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 8px;
+  color: #ffd23f;
+  font-weight: 600;
+}
+
+@media (max-width: 720px) {
+  .nav-switch {
+    gap: 10px;
+  }
+
+  /* The switch takes the room of the section links on a phone. */
+  .nav-links a:not(.nav-cta) {
+    display: none;
+  }
+}
