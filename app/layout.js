@@ -5,15 +5,15 @@ const sans = Schibsted_Grotesk({ variable: "--font-sans", subsets: ["latin", "la
 const mono = JetBrains_Mono({ variable: "--font-mono", subsets: ["latin", "latin-ext"] });
 
 const description =
-  "Full-stack developer in Ankara building AI-powered SaaS products with Next.js, TypeScript and PostgreSQL.";
+  "Full-stack and AI engineer in Ankara. 10+ client products shipped with Next.js, TypeScript, PostgreSQL and LLMs.";
 
 export const metadata = {
   metadataBase: new URL("https://www.firatkil.com"),
-  title: "Fırat Kıl · Full-stack developer",
+  title: "Fırat Kıl · Full-stack and AI engineer",
   description,
   authors: [{ name: "Fırat Kıl" }],
   openGraph: {
-    title: "Fırat Kıl · Full-stack developer",
+    title: "Fırat Kıl · Full-stack and AI engineer",
     description,
     url: "/",
     siteName: "Fırat Kıl",

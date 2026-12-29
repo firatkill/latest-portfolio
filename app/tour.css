@@ -310,6 +310,16 @@
   color: var(--t-text-3);
 }
 
+.t-stack a {
+  color: var(--t-text-2);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.t-stack a:hover {
+  color: var(--t-text);
+}
+
 .t-meta {
   display: flex;
   flex-wrap: wrap;
@@ -404,6 +414,14 @@
 .t-aside--summary {
   top: 100px;
   width: 400px;
+}
+
+/* In a short window the card scrolls inside itself and stays above the rail. */
+@media (min-width: 1000px) {
+  .t-aside--summary .t-card {
+    max-height: calc(100dvh - 190px);
+    overflow-y: auto;
+  }
 }
 
 .t-card {

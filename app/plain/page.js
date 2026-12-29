@@ -14,8 +14,10 @@ function SectionHead({ title, children }) {
   );
 }
 
+const moreGroups = [...new Set(more.map((m) => m.group))];
+
 export const metadata = {
-  title: "Fırat Kıl · Full-stack developer · Plain version",
+  title: "Fırat Kıl · Full-stack and AI engineer · Plain version",
   alternates: { canonical: "/plain" },
 };
 
@@ -45,9 +47,9 @@ export default function PlainPage() {
           <div className="hero-text">
             <h1>I build SaaS products with AI in them, from the database to the deploy.</h1>
             <p className="hero-sub">
-              I’m a full-stack developer in Ankara. I lead or solely build client products
-              in legal tech, hiring, customer support and online auctions, mostly with Next.js,
-              TypeScript and PostgreSQL.
+              I’m a full-stack and AI engineer in Ankara with 6 years of hands-on experience. I
+              have shipped 10+ client products in legal tech, hiring, customer support, compliance
+              and online auctions, often taking the work on alone from data model to release.
             </p>
             <div className="hero-actions">
               <a className="btn" href={`mailto:${profile.email}`}>
@@ -74,8 +76,8 @@ export default function PlainPage() {
         <section id="work" className="band band-white">
           <div className="wrap">
             <SectionHead title="Selected work">
-              Most of this is client work, so I describe each product by what it does and leave out
-              who it is for. The screens are simple mock-ups with sample data.
+              Four of the 10+ client products I shipped. The pictures are simple mock-ups with
+              sample data, not screens of the real products.
             </SectionHead>
 
             <div className="projects">
@@ -85,6 +87,13 @@ export default function PlainPage() {
                     <div>
                       <h3>{p.title}</h3>
                       <p className="project-summary">{p.summary}</p>
+                      {p.link && (
+                        <p className="more-links">
+                          <a href={p.link.href} target="_blank" rel="noreferrer">
+                            {p.link.label}
+                          </a>
+                        </p>
+                      )}
                     </div>
                     <div>
                       <ul className="project-points">
@@ -112,7 +121,7 @@ export default function PlainPage() {
           <div className="wrap">
             <div className="statement-grid">
             <p className="statement">
-              I write most code with AI agents now. I still decide the data model, the security
+              I write most code with Coding Agents (Claude, Codex) now. I still decide the data model, the security
               rules and the tests, and I read every change before it ships.
             </p>
             <div className="statement-cols">
@@ -133,12 +142,16 @@ export default function PlainPage() {
         <section className="band">
           <div className="wrap">
             <SectionHead title="More projects">
-              Smaller client products, freelance sites and a few tools I built for myself.
+              The other client products I shipped, then freelance work, open source and tools I
+              built for myself.
             </SectionHead>
+            {moreGroups.map((group) => (
+            <div key={group} className="more-group">
+            <h3 className="more-group-title">{group}</h3>
             <ul className="more">
-              {more.map((m) => (
+              {more.filter((m) => m.group === group).map((m) => (
                 <li key={m.title}>
-                  <h3>{m.title}</h3>
+                  <h4>{m.title}</h4>
                   <p>{m.summary}</p>
                   <p className="more-meta">{m.meta}</p>
                   {m.links && (
@@ -153,13 +166,16 @@ export default function PlainPage() {
                 </li>
               ))}
             </ul>
+            </div>
+            ))}
           </div>
         </section>
 
         <section id="experience" className="band band-white">
           <div className="wrap">
             <SectionHead title="Experience">
-              Economics at Ankara University and Computer Engineering at Ahmet Yesevi University.
+              Computer Engineering at Ahmet Yesevi University and Economics at Ankara University.
+              Also the Akbank AI and Data Science Bootcamp.
             </SectionHead>
             <ul className="jobs">
               {experience.map((e) => (

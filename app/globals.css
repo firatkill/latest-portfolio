@@ -819,7 +819,21 @@ img {
   border-top: 1px solid var(--rule);
 }
 
-.more h3 {
+.more-group + .more-group {
+  margin-top: 40px;
+}
+
+.more-group-title {
+  margin-bottom: 12px;
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.more h4 {
   font-size: 18px;
   font-weight: 600;
   letter-spacing: -0.01em;
