@@ -45,7 +45,7 @@ export default function PlainPage() {
           <div className="hero-text">
             <h1>I build SaaS products with AI in them, from the database to the deploy.</h1>
             <p className="hero-sub">
-              I’m a full-stack developer in Ankara. At Vizio AI I lead or solely build client products
+              I’m a full-stack developer in Ankara. I lead or solely build client products
               in legal tech, hiring, customer support and online auctions, mostly with Next.js,
               TypeScript and PostgreSQL.
             </p>
