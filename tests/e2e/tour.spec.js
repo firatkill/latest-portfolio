@@ -151,7 +151,7 @@ test.describe("3D tour", () => {
     await openTour(page, "#summary");
     const card = page.getByRole("complementary").filter({ hasText: "For recruiters" });
     await expect(card).toBeVisible();
-    for (const text of ["Full-stack developer", "Ankara", "Vizio AI, since September 2025", "Four client products as lead or sole developer"]) {
+    for (const text of ["Full-stack developer", "Ankara", "Vizio AI, an AI product studio, 2025 to 2026", "Four client products as lead or sole developer"]) {
       await expect(card.getByText(text, { exact: true })).toBeVisible();
     }
     await expect(page.getByRole("link", { name: "Email me" })).toHaveAttribute("href", /^mailto:/);
