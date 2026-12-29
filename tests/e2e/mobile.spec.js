@@ -76,6 +76,5 @@ test.describe("on a phone", () => {
     await page.goto("/plain");
     expect(await noSidewaysScroll(page)).toBe(true);
     await expect(page.getByRole("group", { name: "Version" }).getByRole("link", { name: "3D tour" })).toBeInViewport({ ratio: 1 });
-    await expect(page.getByRole("link", { name: "Take the 2-minute 3D tour" })).toBeVisible();
   });
 });

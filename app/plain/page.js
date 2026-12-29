@@ -1,6 +1,6 @@
 import Image from "next/image";
 import ContactForm from "@/components/ContactForm";
-import ViewLink, { ViewSwitch } from "@/components/ViewLink";
+import { ViewSwitch } from "@/components/ViewLink";
 import { Mock } from "@/components/mocks";
 import { experience, featured, more, profile, stack } from "@/lib/content";
 import portrait from "@/public/profile.jpeg";
@@ -41,12 +41,6 @@ export default function PlainPage() {
       </header>
 
       <main id="top">
-        <div className="wrap">
-          <p className="tour-banner">
-            <span>You are reading the plain version: everything on one page, no 3D.</span>
-            <ViewLink view="tour">Take the 2-minute 3D tour</ViewLink>
-          </p>
-        </div>
         <section className="hero wrap">
           <div className="hero-text">
             <h1>I build SaaS products with AI in them, from the database to the deploy.</h1>

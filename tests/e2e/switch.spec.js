@@ -16,7 +16,6 @@ test.describe("choosing between the tour and the plain version", () => {
     await page.getByRole("group", { name: "Version" }).getByRole("link", { name: /Plain/ }).click();
     await expect(page).toHaveURL(/\/plain$/);
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(/I build SaaS products/);
-    await expect(page.getByText("You are reading the plain version")).toBeVisible();
     await expect(page.getByRole("group", { name: "Version" }).getByRole("link", { name: /Plain/ })).toHaveAttribute("aria-current", "page");
     expect(await storedView(page)).toBe("plain");
   });
@@ -36,9 +35,9 @@ test.describe("choosing between the tour and the plain version", () => {
     await expect(page.getByRole("heading", { name: "Selected work" })).toBeVisible();
   });
 
-  test("the banner on the plain version leads back to the tour, and that sticks", async ({ page }) => {
+  test("the switch on the plain version leads back to the tour, and that sticks", async ({ page }) => {
     await page.goto("/plain");
-    await page.getByRole("link", { name: "No time? Read the plain version" }).or(page.getByRole("link", { name: "Take the 2-minute 3D tour" })).click();
+    await page.getByRole("group", { name: "Version" }).getByRole("link", { name: "3D tour" }).click();
     await expect(page).toHaveURL(/\/$/);
     await expect(root(page)).toHaveAttribute("data-scene", "ready", { timeout: 15_000 });
     expect(await storedView(page)).toBe("tour");
