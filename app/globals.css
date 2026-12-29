@@ -1254,29 +1254,6 @@ img {
   gap: 20px;
 }
 
-.tour-banner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px 16px;
-  flex-wrap: wrap;
-  margin-top: 16px;
-  padding: 6px 8px 6px 16px;
-  border-radius: 8px;
-  background: #0d1022;
-  color: #c3c7e0;
-  font-size: 15px;
-}
-
-.tour-banner a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  padding: 0 8px;
-  color: #ffd23f;
-  font-weight: 600;
-}
-
 @media (max-width: 720px) {
   .nav-switch {
     gap: 10px;
